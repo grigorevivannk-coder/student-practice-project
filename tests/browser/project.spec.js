@@ -126,9 +126,10 @@ test("сайт и Flutter Web получают токен и сообщение 
   await page.getByRole("link", { name: "Flutter Web", exact: true }).click();
   await page.locator("flt-semantics-placeholder").evaluate(element => element.click());
   await page.getByRole("button", { name: "Включить Push" }).click();
-  await expect(page.getByText("Service worker активен. FCM-токен получен.")).toBeVisible();
+  const flutterContent = page.locator("flt-semantics");
+  await expect(flutterContent.getByText("Service worker активен. FCM-токен получен.")).toBeVisible();
   await expect.poll(() => page.evaluate(() => typeof window.testPushMessage)).toBe("function");
   await page.evaluate(() => window.testPushMessage({ notification: { title: "Тест Flutter", body: "Сообщение" } }));
-  await expect(page.getByText("Последнее сообщение: Тест Flutter · Сообщение")).toBeVisible();
+  await expect(flutterContent.getByText("Последнее сообщение: Тест Flutter · Сообщение")).toBeVisible();
   expect(await page.evaluate(async () => (await navigator.serviceWorker.getRegistrations()).length)).toBe(1);
 });
