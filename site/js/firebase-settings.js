@@ -9,5 +9,5 @@ globalThis.projectFirebase = {
     messagingSenderId: "50578719398",
     appId: "1:50578719398:web:f85f3ec039ce07a423ea67"
   },
-  vapidKey: ""
+  vapidKey: "BO89M3c7wQJx3aFa3rQ86LuZ0A1jrasTgoXki8g7XhOBpgmXhAuzXE5mGpJAaEJ3sk0qhnO6ZN8spRiJzbO5FlA"
 };
