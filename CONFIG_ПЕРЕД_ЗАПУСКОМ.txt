@@ -1,0 +1,8 @@
+Публичные настройки перед проверкой
+
+1. site/js/firebase-settings.js — URL Realtime Database и публичный Firebase Web Push VAPID key.
+2. site/js/supabase-config.js — URL проекта и публичный Publishable или anon key.
+3. Firebase и Supabase — включить нужные способы входа и настроить OAuth callback и домены.
+4. GitHub — открыть Settings → Pages и выбрать GitHub Actions как источник публикации.
+
+Команды сборки, автоматические тесты и порядок ручной проверки приведены в README_RU.md.

@@ -1,0 +1,15 @@
+{
+  "projects": {
+    "default": "student-practice-project-3c1ad"
+  },
+  "targets": {
+    "student-practice-project-3c1ad": {
+      "hosting": {
+        "main": [
+          "student-practice-project-3c1ad"
+        ]
+      }
+    }
+  },
+  "etags": {}
+}

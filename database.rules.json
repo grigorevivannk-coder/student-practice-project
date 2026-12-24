@@ -1,0 +1,25 @@
+{
+  "rules": {
+    "users": {
+      "$uid": {
+        "items": {
+          ".read": "auth != null && auth.uid === $uid",
+          "$item": {
+            ".write": "auth != null && auth.uid === $uid && newData.exists()",
+            ".validate": "newData.hasChildren(['name', 'createdAt'])",
+            "name": {
+              ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 120"
+            },
+            "category": {
+              ".validate": "newData.isString() && newData.val().length <= 80"
+            },
+            "createdAt": {
+              ".validate": "newData.isNumber() && newData.val() > 0"
+            },
+            "$other": { ".validate": false }
+          }
+        }
+      }
+    }
+  }
+}

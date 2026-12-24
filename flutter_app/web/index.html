@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <base href="$FLUTTER_BASE_HREF">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Flutter Web — Push</title>
+</head>
+<body>
+  <script type="module">
+    import { enablePush, listenForPush } from "../js/push-client.js";
+
+    window.practicePush = {
+      async enable() {
+        try {
+          return { token: await enablePush() };
+        } catch (error) {
+          return { error: error.message };
+        }
+      },
+      listen(callback) {
+        let cancelled = false;
+        let unsubscribe;
+        if ("Notification" in window && Notification.permission === "granted") {
+          listenForPush(callback).then(stop => {
+            if (cancelled) stop();
+            else unsubscribe = stop;
+          }).catch(error => console.warn("FCM:", error.message));
+        }
+        return () => {
+          cancelled = true;
+          unsubscribe?.();
+        };
+      }
+    };
+
+    const bootstrap = document.createElement("script");
+    bootstrap.src = "flutter_bootstrap.js";
+    document.body.append(bootstrap);
+  </script>
+</body>
+</html>
