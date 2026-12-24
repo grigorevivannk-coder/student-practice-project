@@ -17,6 +17,8 @@ Thumbs.db
 *.pem
 service-account*.json
 firebase-service-account*.json
+*-firebase-adminsdk-*.json
+application_default_credentials.json
 
 .local/
 dist/
